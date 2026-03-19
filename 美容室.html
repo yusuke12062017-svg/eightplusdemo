@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Salon Lien（リアン）| 佐世保の大人女性向けプライベートサロン</title>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- デザイン変数 --- */
+        :root {
+            --base-bg: #faf7f2;    /* 背景：サンドベージュ */
+            --white: #ffffff;
+            --main-text: #333333;
+            --sub-text: #666666;
+            --accent-color: #7a746d; /* アクセント：グレージュ */
+            --border-color: #efeae2;
+            --font-mincho: 'Zen Old Mincho', serif;
+            --font-gothic: 'Zen Maru Gothic', sans-serif;
+        }
+
+        /* --- 全体設定 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-gothic);
+            background-color: var(--base-bg);
+            color: var(--main-text);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            background-color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-family: var(--font-mincho);
+            font-size: 2rem;
+            letter-spacing: 0.15em;
+            color: var(--main-text);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: var(--sub-text);
+            letter-spacing: 0.05em;
+        }
+
+        /* --- メインビジュアル --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1600&auto=format&fit=crop') center/cover;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .hero-content h2 {
+            font-family: var(--font-mincho);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* --- コンテンツ幅 --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        section {
+            background: var(--white);
+            padding: 50px 30px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        h2.section-title {
+            font-family: var(--font-mincho);
+            text-align: center;
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2.section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 1px;
+            background: var(--accent-color);
+        }
+
+        /* --- グリッドレイアウト --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* --- メニュー --- */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px dotted var(--border-color);
+            padding: 12px 0;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-left: 10px;
+        }
+
+        /* --- スタッフ紹介 --- */
+        .staff-card {
+            background: #fdfaf6;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .staff-card h3 {
+            font-family: var(--font-mincho);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .staff-card p.role {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- 予約ボタン --- */
+        .reserve-area {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 18px 50px;
+            border-radius: 5px;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        /* --- アクセス --- */
+        .access-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- フッター --- */
+        footer {
+            background: #eee;
+            padding: 60px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--sub-text);
+        }
+
+        /* --- スマホ対応（メディアクエリ） --- */
+        @media (max-width: 768px) {
+            header { padding: 30px 15px; }
+            header h1 { font-size: 1.6rem; }
+            .hero h2 { font-size: 1.5rem; }
+            section { padding: 40px 20px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Hair Salon Lien</h1>
+    <p>大人女性のための、落ち着いたプライベートサロン</p>
+</header>
+
+<main>
+    <div class="hero">
+        <div class="hero-content">
+            <h2>「私」に戻れる、静かな時間。</h2>
+            <p>髪と心に、潤いのご褒美を。</p>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <section>
+            <h2 class="section-title">Concept</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto;">
+                佐世保の住宅街に佇む Lien（リアン）は、2席のみの小さな完全予約制サロンです。<br>
+                大型店では話しづらい髪のお悩みも、マンツーマン施術で丁寧にお伺いします。<br>
+                5年後、10年後も美しい艶髪でいられるよう、心を込めてお手入れいたします。
+            </p>
+        </section>
+
+        <section id="menu">
+            <h2 class="section-title">Popular Menu</h2>
+            <div class="grid">
+                <div>
+                    <div class="menu-item">
+                        <span>デザインカット</span>
+                        <span class="price">¥4,950</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>髪質改善カラー</span>
+                        <span class="price">¥11,000〜</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>極上アロマヘッドスパ</span>
+                        <span class="price">¥4,400</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="menu-item">
+                        <span>ダメージレスパーマ</span>
+                        <span class="price">¥12,100〜</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>3STEPトリートメント</span>
+                        <span class="price">¥3,300</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reserve-area">
+                <a href="#contact" class="btn">ご予約・空き状況を確認</a>
+            </div>
+        </section>
+
+        <section id="staff">
+            <h2 class="section-title">Stylist</h2>
+            <div class="grid">
+                <div class="staff-card">
+                    <p class="role">Owner Stylist</p>
+                    <h3>サトミ</h3>
+                    <p>歴15年。大人女性の上品なボブやショートが得意です。丁寧なカウンセリングをお約束します。</p>
+                </div>
+                <div class="staff-card">
+                    <p class="role">Top Stylist</p>
+                    <h3>ユキ</h3>
+                    <p>歴10年。透明感のあるカラーとヘッドスパで、癒やしのひとときをご提供いたします。</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Commitment</h2>
+            <div class="grid">
+                <div style="padding: 10px;">
+                    <h3 style="font-size:1.1rem; margin-bottom:10px; color:var(--accent-color);">01. ダメージレスへのこだわり</h3>
+                    <p style="font-size:0.9rem;">大人女性の繊細な髪のために、オーガニック成分配合の薬剤や、髪質改善メニューを厳選しています。</p>
+                </div>
+                <div style="padding: 10px;">
+                    <h3 style="font-size:1.1rem; margin-bottom:10px; color:var(--accent-color);">02. 完全予約制のプライベート空間</h3>
+                    <p style="font-size:0.9rem;">他のお客様の目を気にせず、ゆっくりとお寛ぎいただけます。贅沢な「自分だけの時間」をお過ごしください。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="access">
+            <h2 class="section-title">Access</h2>
+            <div class="access-info">
+                <p>〒857-0000 長崎県佐世保市○○町1-2-3</p>
+                <p>営業時間：10:00 ～ 19:00</p>
+                <p>定休日：毎週月曜日・第1、第3火曜日</p>
+                <p>駐車場：店舗前に2台完備</p>
+                <p style="font-size: 0.85rem; color: var(--sub-text); margin-top: 15px;">
+                    佐世保市役所から車で5分。〇〇通りを北に進み、<br>坂を少し登った右手の白い建物です。
+                </p>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <p>Hair Salon Lien - リアン</p>
+    <p style="margin-top: 10px;">&copy; 2026 Hair Salon Lien. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
